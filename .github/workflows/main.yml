@@ -1,0 +1,69 @@
+name: simple Ci
+on: push
+jobs:
+  lint:
+    runs-on: ubuntu-20.04
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 22
+          cache: "npm"
+      - name: print lint
+        run: echo "lint started"
+      - name: run lint check
+        run: npm run lint
+      - name: run lint check
+        run: echo "lint stopped"
+
+
+  test:
+    runs-on: ubuntu-20.04
+    needs: lint
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 22
+          cache: "npm"
+      - name: print lint
+        run: echo "lint started"
+      - name: run lint check
+        run: npm run lint
+      - name: run lint check
+        run: echo "lint stopped"
+  build:
+    runs-on: ubuntu-20.04
+    needs: [lint,test]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 22
+          cache: "npm"
+      - name: print build
+        run: echo "build started"
+      - name: run build check
+        run: npm run build
+      - name: run build check
+        run: echo "build stopped"
+      
+      
+    
+    
+
+ 
+        
+      
+      
+        
+        
+    
+
